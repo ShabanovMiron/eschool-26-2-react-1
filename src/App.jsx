@@ -2,6 +2,7 @@
 import './App.css'
 import Header from './components/Header'
 import Container from './components/Container'
+import BookOrder from './components/BookOrder'
 
 function App() {
 
@@ -9,6 +10,7 @@ function App() {
     <div>
       <Header />
       <Container />
+      <BookOrder />
     </div>
   )
 }

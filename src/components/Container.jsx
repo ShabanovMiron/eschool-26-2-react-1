@@ -25,27 +25,31 @@ const Container = () => {
             <Greeting name={name} isNameChanged={isNameChanged} />
             <NameChangeButton onNameChange={handleNameChange} />
             <Card 
-            title="Пример карточки с текстом" 
-            description="Это пример карточки, в которую через children передается текст." 
-            backgroundColor="#4e29e3">
+                title="Пример карточки с текстом" 
+                description="Это пример карточки, в которую через children передается текст." 
+                backgroundColor="#4e29e3"
+            >
                 <p>Текст внутри карточки</p> 
             </Card>
             <Card 
-            title="Пример карточки с картинкой" 
-            description="Это пример карточки, в которую через children передается картинка." 
-            backgroundColor="#a89570">
+                title="Пример карточки с картинкой" 
+                description="Это пример карточки, в которую через children передается картинка." 
+                backgroundColor="#a89570"
+            >
                 <img src={reactLogo} alt="React Logo" />  
             </Card>
             <Card  
-            title="Пример карточки с кнопкой" 
-            description="Это пример карточки, в которую через children передается кнопка." 
-            backgroundColor="#e709d0">
+                title="Пример карточки с кнопкой" 
+                description="Это пример карточки, в которую через children передается кнопка." 
+                backgroundColor="#e709d0"
+            >
                 <button>Нажми меня, я кнопка в карточке</button> 
             </Card>
             <Card
-            title="Пример карточки со списком"
-            description="Это пример карточки, в которую через children передается список."
-            backgroundColor="#17cc6e">
+                title="Пример карточки со списком"
+                description="Это пример карточки, в которую через children передается список."
+                backgroundColor="#17cc6e"
+            >
                 <ul>
                     <li>Элемент списка 1</li>
                     <li>Элемент списка 2</li>
@@ -53,16 +57,17 @@ const Container = () => {
                 </ul> 
             </Card>
             <Card 
-            title="Пример карточки с формой" 
-            description="Это пример карточки, в которую через children передается поле ввода." 
-            backgroundColor="#e88b11">
+                title="Пример карточки с формой" 
+                description="Это пример карточки, в которую через children передается поле ввода." 
+                backgroundColor="#e88b11"
+            >
                 <input type="text" placeholder="Введите текст" /> 
             </Card>
-
             <Card
-            title="Пример карточки без children"
-            description="Это пример карточки, которая не имеет дочерних элементов."
-            backgroundColor="#d70404">
+                title="Пример карточки без children"
+                description="Это пример карточки, которая не имеет дочерних элементов."
+                backgroundColor="#d70404"
+            >
             </Card>
         </div>
     )
