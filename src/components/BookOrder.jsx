@@ -11,7 +11,11 @@ const initialBooks = [
 ];
 
 const initialDelivery = {
-  method: 'pickup', point: 'ул.Такая-то 1', address: '', giftWrap: false
+  method: 'pickup', point: '', address: '', giftWrap: false
+}
+
+const initialGift = {
+  isGift: false, giftNote: ''
 }
 
 
@@ -19,13 +23,21 @@ const initialDelivery = {
 const BookOrder = () => {
   const [books, setBooks] = useState(initialBooks);
   const [delivery, setDelivery] = useState(initialDelivery)
-  const [isGift, setIsGift] = useState({isGift: false, giftNote: ''});
+  const [isGift, setIsGift] = useState(initialGift);
   const [sent, setSent] = useState(false);
 
  
-  const booksCount = null
-  const total = null;
+  const booksCount = books.reduce((totalBooks, book) => totalBooks + book.qty, 0)
+  const booksTotalPrice = books.reduce((totalPrice, book) => {
+    const currentBookPrice = book.qty * book.price
+      if (book.type === 'paper' && book.cover === 'hard'){
+        return totalPrice + currentBookPrice + (200 * book.qty)
+      }
+    return totalPrice + currentBookPrice 
+  },0)
+  const total = (delivery.giftWrap === true) ? (100 + booksTotalPrice) : booksTotalPrice
   
+
   const handleBookChange = (bookChanges) => {
       setBooks(books.map(book => book.id === bookChanges.id 
         ? { ...book, ...bookChanges  } 
@@ -45,11 +57,29 @@ const BookOrder = () => {
       setSent(false)
   }
 
+  const handleSetSent = (sentChanges) => {
+    setSent(sentChanges)
+  }
+  
+  const handleResetOrder = () => {
+    setBooks(initialBooks)
+    setDelivery(initialDelivery)
+    setIsGift(initialGift)
+    setSent(false)
+  }
+
+  const order = {
+    books,
+    delivery,
+    isGift,
+    total
+  }
   
   return (
     <div>
         {books.map(book => (
             <BookCard 
+              key={book.id}
               book={book} 
               onBookChange={handleBookChange} 
             />
@@ -67,6 +97,24 @@ const BookOrder = () => {
           booksCount={booksCount} 
           total={total} 
         />
+        <button
+          disabled={booksCount < 1}
+          onClick={() => handleSetSent(true)}
+        >
+            Оформить заказ
+        </button>
+
+        <button
+          onClick={()=> handleResetOrder()}
+        >
+            Сбросить
+        </button>
+        <h2>Итоговый заказ</h2>
+        {
+          sent === true ? (
+            <pre>{JSON.stringify(order, null, 2)}</pre>
+          ) : null
+        }
     </div>
   )
 }
