@@ -77,13 +77,16 @@ const BookOrder = () => {
   
   return (
     <div>
-        {books.map(book => (
-            <BookCard 
-              key={book.id}
-              book={book} 
-              onBookChange={handleBookChange} 
-            />
-        ))}
+        <h2>Заказ книг</h2>
+        <div className="Books">
+          {books.map(book => (
+              <BookCard
+                key={book.id}
+                book={book}
+                onBookChange={handleBookChange}
+              />
+          ))}
+        </div>
         <DeliveryOptions 
           delivery={delivery} 
           onDeliveryChange={handleDelivery} 

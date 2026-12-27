@@ -1,11 +1,10 @@
-const Card = ({children, title, description, backgroundColor}) => {
-    return (
-        <div className="card" style={{ backgroundColor }}>
-            <h2>{title}</h2>
-            <p>{description}</p>
-            {children}
-        </div>
-    )
-}
+const Card = ({ title, description }) => {
+  return (
+    <div className="Card">
+      <h2>{title}</h2>
+      <p>{description}</p>
+    </div>
+  );
+};
 
-export default Card
+export default Card;

@@ -35,12 +35,13 @@ const DeliveryOptions = ({delivery, onDeliveryChange}) => {
                             }}
                         />
                         <input 
-                            type="checkbox"
+                            id="DeliveryOptions" type="checkbox"
                             checked={delivery.giftWrap}
                             onChange={(event) => {
                                 onDeliveryChange({giftWrap: event.currentTarget.checked})
                             }}
                         />
+                        <label htmlFor="DeliveryOptions">Подарочная упаковка</label>
                     </> 
                 )
             }

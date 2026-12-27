@@ -2,12 +2,13 @@ const GiftSection = ({isGift, giftNote, onGiftChange}) =>{
 
     return (
         <div className="GiftSection">
-            <input type="checkbox"
+            <input id="GiftSections" type="checkbox"
                 checked={isGift}
                 onChange={(event) => {
                     onGiftChange({isGift: event.currentTarget.checked})
                 }}
             />
+            <label htmlFor="GiftSections">Это подарок</label>
             {
                 isGift === true ? (
                     <input type="text"
