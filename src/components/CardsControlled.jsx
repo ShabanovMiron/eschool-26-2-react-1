@@ -2,7 +2,6 @@ import { useState, useRef } from "react";
 import CardList from "./CardList";
 import { initialCards } from "../data/initialCards";
 
-
 const CardsControlled = () => {
   const [query, setQuery] = useState(""); //Контролируемый инпут фильтра
 
@@ -27,7 +26,6 @@ const CardsControlled = () => {
   const handleClearSearch = () => {
     setQuery("");
     inputFocus();
-    
   };
 
   return (
