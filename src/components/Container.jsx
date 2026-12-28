@@ -1,7 +1,5 @@
 import Greeting from "./Greeting";
 import NameChangeButton from "./NameChangeButton";
-import CardsControlled from "./CardsControlled";
-import CardsUncontrolled from "./CardsUncontrolled";
 import { useState } from "react";
 
 const nameList = [
@@ -35,10 +33,6 @@ const Container = () => {
     <div>
       <Greeting name={name} isNameChanged={isNameChanged} />
       <NameChangeButton onNameChange={handleNameChange} />
-      <h2>Контроллируемый инпут</h2>
-      <CardsControlled />
-      <h2>Неконтроллируемый инпут</h2>
-      <CardsUncontrolled />
     </div>
   );
 };
